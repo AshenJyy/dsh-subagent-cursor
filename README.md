@@ -1,6 +1,6 @@
 # dsh-subagent-cursor
 
-DeepSeek Harness **0.2.2-rc.3** 的 Cursor CLI 子代理插件。复用官方 Codex 插件的 Provider / Run / Wire 分层、全局委派工具、共享 JSON-RPC transport 和受管进程生命周期。
+DeepSeek Harness **0.2.2-rc.5** 的 Cursor CLI 子代理插件。复用官方 Codex 插件的 Provider / Run / Wire 分层、全局委派工具、共享 JSON-RPC transport 和受管进程生命周期。
 
 固定行为：每次任务启动新的 Cursor ACP 进程和 session，启动参数带 **`--force`**；结束、失败或取消后的资源清理会先等待受管进程全部退出，再删除本次 session 的原生目录。
 
@@ -12,12 +12,12 @@ DeepSeek Harness **0.2.2-rc.3** 的 Cursor CLI 子代理插件。复用官方 Co
 dsh plugin --profile desktop add github:AshenJyy/dsh-subagent-cursor
 ```
 
-也可下载仓库 `dist/` 中的 [TGZ 安装包](https://github.com/AshenJyy/dsh-subagent-cursor/raw/refs/heads/main/dist/dsh-subagent-cursor-0.2.2-rc.3.tgz)。
+也可下载仓库 `dist/` 中的 [TGZ 安装包](https://github.com/AshenJyy/dsh-subagent-cursor/raw/refs/heads/main/dist/dsh-subagent-cursor-0.2.2-rc.5.tgz)。
 
-交付的 `dsh-subagent-cursor-0.2.2-rc.3.tgz` 已包含编译后的 JavaScript，无需构建。把安装包放在可访问的路径后，用 Harness 的插件安装命令添加，例如：
+交付的 `dsh-subagent-cursor-0.2.2-rc.5.tgz` 已包含编译后的 JavaScript，无需构建。把安装包放在可访问的路径后，用 Harness 的插件安装命令添加，例如：
 
 ```powershell
-dsh plugin --profile desktop add 'C:\path\to\dsh-subagent-cursor-0.2.2-rc.3.tgz'
+dsh plugin --profile desktop add 'C:\path\to\dsh-subagent-cursor-0.2.2-rc.5.tgz'
 ```
 
 把 `desktop` 换成实际使用的 Profile（例如 `web`）。按照安装器提示重启对应 Profile。包会注册 `cursor` Provider 和 `subagent_cursor` 全局工具。
@@ -83,6 +83,6 @@ node scripts/build.mjs
 npm pack --ignore-scripts
 ```
 
-构建器使用 Node.js 24+ 自带的 TypeScript 转换功能，无构建依赖；只转换类型语法，不做类型检查。包中的外部 DSH 依赖固定为 `0.2.2-rc.3`，Cordis / Schemastery 使用该标签对应的版本。
+构建器使用 Node.js 24+ 自带的 TypeScript 转换功能，无构建依赖；只转换类型语法，不做类型检查。包中的外部 DSH 依赖固定为 `0.2.2-rc.5`，Cordis / Schemastery 使用该标签对应的版本。
 
-**按委托要求，本交付只进行了编码、转译和打包，没有运行测试、类型检查、插件加载或真实模型任务，也没有安装到运行中的 Harness。兼容性目标为 0.2.2-rc.3，运行行为尚未经测试验证。**
+**0.2.2-rc.5 兼容性更新：依赖固定从 rc.3 提升到 rc.5，共享 Provider / Run / Wire 接缝已对照官方 `@deepseek-ai/dsh-subagent-codex@0.2.2-rc.5` 核对，并在 Desktop profile 中验证了安装与插件加载；真实 Cursor 委派任务未运行测试。**

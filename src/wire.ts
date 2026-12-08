@@ -86,7 +86,7 @@ export class CursorAcpWire {
         fs: { readTextFile: false, writeTextFile: false },
         terminal: false,
       },
-      clientInfo: { name: 'dsh-subagent-cursor', version: '0.2.2-rc.3' },
+      clientInfo: { name: 'dsh-subagent-cursor', version: '0.2.2-rc.5' },
     }, signal), signal))
     if (response.protocolVersion !== 1) throw new Error('subagent-cursor: unsupported ACP protocol version')
     object(response.agentCapabilities)
